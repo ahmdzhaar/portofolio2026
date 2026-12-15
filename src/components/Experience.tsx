@@ -6,8 +6,8 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-muted/30">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Work Experience</h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">My professional journey and the experiences that have shaped my skills and expertise in software development.</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Pengalaman & Bisnis</h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">Perjalanan dari membangun bisnis dan melayani pelanggan hingga mengembangkan produk digital, aplikasi Android, dan solusi IoT.</p>
       </motion.div>
 
       <div className="space-y-6">
@@ -29,6 +29,7 @@ export default function Experience() {
               </CardHeader>
               <CardContent>
                 {experience.description && <p className="text-muted-foreground mb-4">{experience.description}</p>}
+                {experience.milestone && <p className="mb-4 inline-flex rounded-lg border bg-secondary px-3 py-2 text-sm font-semibold text-secondary-foreground">{experience.milestone}</p>}
                 {experience.bulletPoints && (
                   <ul className="list-disc list-inside mb-4 space-y-2 ml-4">
                     {experience.bulletPoints.map((point, idx) => (
@@ -45,6 +46,7 @@ export default function Experience() {
                     </span>
                   ))}
                 </div>
+                {experience.links && <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">{experience.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-sm font-medium underline underline-offset-4 hover:text-muted-foreground">{link.label}</a>)}</div>}
               </CardContent>
             </Card>
           </motion.div>

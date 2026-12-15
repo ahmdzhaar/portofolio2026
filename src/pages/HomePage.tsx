@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
-import Certifications from "@/components/Certifications";
+import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 
 export default function HomePage() {
@@ -10,7 +10,7 @@ export default function HomePage() {
       <Hero />
       <Projects />
       <Experience />
-      <Certifications />
+      <Education />
       <Contact />
     </>
   );

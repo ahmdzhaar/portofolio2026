@@ -20,8 +20,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Saya Ahmad Azhar, pengembang aplikasi web yang membangun katalog online, sistem kasir, dan solusi digital untuk usaha.
+          <p className="mb-4 text-lg font-semibold md:text-xl">Software Developer &amp; Entrepreneur</p>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+            Saya mengembangkan aplikasi web, aplikasi Android, dan sistem IoT. Berawal dari membangun bisnis sendiri, saya merancang solusi digital yang dekat dengan kebutuhan usaha dan penggunanya.
           </p>
         </motion.div>
 
