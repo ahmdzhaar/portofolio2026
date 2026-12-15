@@ -198,8 +198,8 @@ export const projects: Project[] = [
     "category": "AI & Sistem Pakar"
   },
   {
-    "id": "sistem-pakar-efendi",
-    "title": "Sistem Pakar Efendi",
+    "id": "sistem-pakar",
+    "title": "Sistem Pakar",
     "description": "Aplikasi web diagnosis kelapa sawit dengan halaman konsultasi sistem pakar.",
     "tech": [
       "Web",

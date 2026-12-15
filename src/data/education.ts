@@ -1,6 +1,7 @@
 export const education = {
   institution: "Universitas Islam Indragiri",
   program: "Sistem Informasi",
+  gpa: "3,80",
   period: "2022 — 2026",
   status: "Angkatan 2022 · Lulusan 2026",
   description: "Menempuh pendidikan Sistem Informasi sambil membangun bisnis dan mengembangkan aplikasi untuk kebutuhan nyata.",

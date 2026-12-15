@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+tmp/pdfs/
+output/pdf/
+scripts/__pycache__/
 *.local
 
 # Editor directories and files

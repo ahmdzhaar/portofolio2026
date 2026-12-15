@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Mail } from "lucide-react";
+import { ArrowDown, Download, Github, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Hero() {
@@ -30,6 +30,7 @@ export default function Hero() {
           <Button size="lg" onClick={scrollToProjects}>
             View My Work
           </Button>
+          <Button size="lg" variant="outline" asChild><a href="/documents/CV-Ahmad-Azhar.pdf" download="CV-Ahmad-Azhar.pdf"><Download className="mr-2 h-4 w-4" aria-hidden="true"/>Download CV</a></Button>
           <div className="flex gap-4">
             <Button variant="outline" size="icon" asChild>
               <a href="https://github.com/ahmdzhaar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
