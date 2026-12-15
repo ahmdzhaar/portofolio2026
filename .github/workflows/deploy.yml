@@ -1,0 +1,36 @@
+name: Deploy Portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          RELEASE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/portfolio
+          chmod 600 ~/.ssh/portfolio
+          printf '%s\n' 'portfolio ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGM50aMsCFbeELNhTQBwuDwaw2wulI2WAasF9GqdjdFz' > ~/.ssh/known_hosts
+          opts=(-i ~/.ssh/portfolio -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlias=portfolio)
+          tar -C dist -czf - . | ssh "${opts[@]}" "$VPS_USER@$VPS_HOST" "set -e; mkdir -p /var/www/portofolio2026/releases/$RELEASE; tar -xzf - -C /var/www/portofolio2026/releases/$RELEASE; ln -sfn /var/www/portofolio2026/releases/$RELEASE /var/www/portofolio2026/next; mv -Tf /var/www/portofolio2026/next /var/www/portofolio2026/current"
+          ssh "${opts[@]}" "$VPS_USER@$VPS_HOST" "curl -fsS --resolve ahmadazhar.cv:443:127.0.0.1 https://ahmadazhar.cv/ -o /dev/null"
