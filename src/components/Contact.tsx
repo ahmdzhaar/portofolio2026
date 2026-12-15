@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Github, MapPin } from "lucide-react";
+import { Mail, Github, MapPin, Instagram, AtSign, Facebook } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -45,12 +45,28 @@ export default function Contact() {
             <CardContent className="space-y-4">
               <div className="flex flex-col space-y-2">
                 <a href="https://github.com/ahmdzhaar" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-                  <Github size={16} />
+                  <Github size={16} className="shrink-0" />
                   github.com/ahmdzhaar
                 </a>
 
 
-                <a href="mailto:ahmadazhar855@gmail.com" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                <a href="https://www.instagram.com/ahmdzhaar/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                  <Instagram size={16} className="shrink-0" />
+                  Instagram · @ahmdzhaar
+                </a>
+                <a href="https://www.threads.net/@ahmdzhaar" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                  <AtSign size={16} className="shrink-0" />
+                  Threads · @ahmdzhaar
+                </a>
+                <a href="https://x.com/ahmdzhaar" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3z" /></svg>
+                  X · @ahmdzhaar
+                </a>
+                <a href="https://web.facebook.com/azhar855/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                  <Facebook size={16} className="shrink-0" />
+                  Facebook · Ahmad Azhar
+                </a>
+                <a href="mailto:ahmadazhar855@gmail.com" className="flex items-center gap-2 break-all text-muted-foreground hover:text-foreground transition-colors">
                   <Mail size={16} />
                   ahmadazhar855@gmail.com
                 </a>

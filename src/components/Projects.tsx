@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function Projects() {
+  const [category, setCategory] = useState("Semua");
+  const visibleProjects = projects.filter(project => category === "Semua" || project.category === category);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
   const openModal = (projectId: string) => {
@@ -22,14 +24,17 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">Here are some of the projects I've worked on. Each one represents a unique challenge and an opportunity to learn and grow as a developer.</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Proyek Saya</h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">Aplikasi web, sistem pakar, dan solusi IoT yang saya kembangkan. Jelajahi proyek berdasarkan bidangnya.</p>
       </motion.div>
 
+      <div className="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter kategori proyek">
+        {["Semua", "Web & Bisnis", "AI & Sistem Pakar", "IoT"].map(item => <Button key={item} variant={category === item ? "default" : "outline"} size="sm" aria-pressed={category === item} onClick={() => setCategory(item)}>{item} <span className="ml-1 opacity-70">{item === "Semua" ? projects.length : projects.filter(p => p.category === item).length}</span></Button>)}
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
-          <motion.div key={project.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
-            <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+        {visibleProjects.map((project, index) => (
+          <motion.div key={project.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: Math.min(index * 0.04, 0.2) }}>
+            <Card className="flex h-full flex-col hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
               {project.image && (
                 <div className="aspect-video w-full bg-muted rounded-t-lg overflow-hidden">
                   <img
@@ -43,7 +48,7 @@ export default function Projects() {
                 </div>
               )}
               <CardHeader>
-                <CardTitle className="text-xl">{project.title}</CardTitle>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{project.category}</p><CardTitle className="text-xl">{project.title}</CardTitle>
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col justify-between">
@@ -59,13 +64,13 @@ export default function Projects() {
                 <div className="flex gap-2 flex-wrap">
                   <Button variant="default" size="sm" onClick={() => openModal(project.id)} className="flex items-center gap-2 flex-1">
                     <Eye size={16} />
-                    View Details
+                    Lihat rincian
                   </Button>
                   {project.github && (
                     <Button variant="outline" size="sm" asChild>
                       <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                         <Github size={16} />
-                        Code
+                        Kode
                       </a>
                     </Button>
                   )}
@@ -73,7 +78,7 @@ export default function Projects() {
                     <Button variant="outline" size="sm" asChild>
                       <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                         <ExternalLink size={16} />
-                        Demo
+                        Buka
                       </a>
                     </Button>
                   )}
@@ -103,7 +108,7 @@ export default function Projects() {
                     <Button variant="outline" size="sm" asChild>
                       <a href={selectedProj.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                         <Github size={16} />
-                        View Code
+                        Lihat kode
                       </a>
                     </Button>
                   )}
@@ -111,7 +116,7 @@ export default function Projects() {
                     <Button size="sm" asChild>
                       <a href={selectedProj.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                         <ExternalLink size={16} />
-                        Live Demo
+                        Buka proyek
                       </a>
                     </Button>
                   )}
@@ -123,7 +128,7 @@ export default function Projects() {
                 {/* Project Description */}
                 {selectedProj.description && (
                   <div>
-                    <h3 className="text-lg font-semibold mb-2">About this Project</h3>
+                    <h3 className="text-lg font-semibold mb-2">Tentang proyek</h3>
                     <p className="text-muted-foreground leading-relaxed">{selectedProj.description}</p>
                   </div>
                 )}
@@ -133,7 +138,7 @@ export default function Projects() {
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <CheckCircle className="h-5 w-5" />
-                      Key Features
+                      Fitur utama
                     </h3>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {selectedProj.features.map((feature, index) => (
@@ -146,10 +151,10 @@ export default function Projects() {
                   </div>
                 )}
 
-                {/* Project Showcase Images */}
+                {/* Tampilan proyek Images */}
                 {selectedProj.showcaseImages && selectedProj.showcaseImages.length > 0 && (
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">Project Showcase</h3>
+                    <h3 className="text-lg font-semibold mb-4">Tampilan proyek</h3>
                     <div className="space-y-4">
                       {selectedProj.showcaseImages.map((image, index) => (
                         <div key={index} className="rounded-lg overflow-hidden border bg-muted/30">
