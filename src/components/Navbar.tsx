@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -66,17 +66,21 @@ export default function Navbar() {
             <button onClick={handleGistsClick} className="text-foreground hover:text-primary transition-colors font-medium">
               Gists
             </button>
+            <a href="/documents/CV-Ahmad-Azhar.pdf" download="CV-Ahmad-Azhar.pdf" className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+              <Download size={16} aria-hidden="true" />
+              Download CV
+            </a>
           </div>
 
           {/* Mobile Navigation Button */}
-          <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
+          <button className="md:hidden" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Tutup menu" : "Buka menu"} aria-expanded={isOpen} aria-controls="mobile-navigation">
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {/* Mobile Navigation Menu */}
         {isOpen && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="md:hidden py-4 space-y-4">
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} id="mobile-navigation" className="md:hidden py-4 space-y-4">
             {isHomePage &&
               navItems.map((item) => (
                 <button key={item.href} onClick={() => scrollToSection(item.href)} className="block w-full text-left text-foreground hover:text-primary transition-colors">
@@ -86,6 +90,10 @@ export default function Navbar() {
             <button onClick={handleGistsClick} className="block w-full text-left text-foreground hover:text-primary transition-colors font-medium">
               Gists
             </button>
+            <a href="/documents/CV-Ahmad-Azhar.pdf" download="CV-Ahmad-Azhar.pdf" onClick={() => setIsOpen(false)} className="flex w-full items-center gap-2 text-left text-foreground hover:text-primary transition-colors">
+              <Download size={16} aria-hidden="true" />
+              Download CV
+            </a>
           </motion.div>
         )}
       </div>
